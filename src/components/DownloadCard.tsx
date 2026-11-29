@@ -10,7 +10,7 @@ export default function DownloadCard({ title, badge, description, cta, url, meta
   const ready = url.trim().length > 0
   const shown = meta.filter(m => m.value)
   return (
-    <article className={`glass flex flex-col p-7 sm:p-8 ${recommended ? 'border-accent/40' : ''}`}>
+    <article className={`glass flex min-w-0 flex-col p-7 sm:p-8 ${recommended ? 'border-accent/40' : ''}`}>
       <div className="mb-6 flex items-center justify-between">
         <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent/15 text-accent">{icon}</div>
         <span className={`rounded-full px-3 py-1 text-xs ${ready ? 'bg-emerald-400/15 text-emerald-300' : 'bg-white/10 text-fg-dim'}`}>{ready ? 'Available' : 'Coming soon'}</span>
@@ -24,7 +24,7 @@ export default function DownloadCard({ title, badge, description, cta, url, meta
         </dl>
       )}
       {ready && sha && (
-        <div className="mt-4 flex items-center gap-2 rounded-xl bg-black/30 p-3 text-xs">
+        <div className="mt-4 flex min-w-0 items-center gap-2 rounded-xl bg-black/30 p-3 text-xs">
           <span className="text-fg-mute">SHA-256</span>
           <code className="min-w-0 flex-1 truncate font-mono text-fg-dim" title={sha}>{sha}</code>
           <button aria-label="Copy checksum" className="rounded-md p-1 hover:bg-white/10" onClick={() => { navigator.clipboard?.writeText(sha); setCopied(true); setTimeout(() => setCopied(false), 1500) }}>

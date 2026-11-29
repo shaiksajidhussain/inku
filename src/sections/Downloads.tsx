@@ -24,8 +24,8 @@ export default function Downloads() {
       <div className="container-x relative">
         <SectionHeading eyebrow="Downloads" title="Your next story awaits." text={site.links.ipa ? `${r.status}. Download the IPA for SideStore or AltStore now — TestFlight is coming soon.` : `${r.status}. Join the beta when a link is published here.`} center />
         <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2">
-          <Reveal><DownloadCard recommended icon={<Plane size={22} />} badge="Recommended" title="TestFlight" description="The easiest way to try INKU. Apple’s TestFlight handles installation and updates." cta="Join TestFlight" url={site.links.testflight} /></Reveal>
-          <Reveal delay={0.1}><DownloadCard icon={<Download size={22} />} badge="Advanced" title="Direct IPA" description="For compatible sideloading tools. Requires signing with your own Apple ID or certificate."
+          <Reveal className="min-w-0"><DownloadCard recommended icon={<Plane size={22} />} badge="Recommended" title="TestFlight" description="The easiest way to try INKU. Apple’s TestFlight handles installation and updates." cta="Join TestFlight" url={site.links.testflight} /></Reveal>
+          <Reveal delay={0.1} className="min-w-0"><DownloadCard icon={<Download size={22} />} badge="Advanced" title="Direct IPA" description="For compatible sideloading tools. Requires signing with your own Apple ID or certificate."
             cta="Download IPA" url={site.links.ipa} sha={r.sha256}
             meta={[{ label: 'Version', value: r.version }, { label: 'Build', value: r.build }, { label: 'File size', value: r.ipaSize }, { label: 'Minimum iOS', value: r.minIOS }, { label: 'Released', value: r.date }]} /></Reveal>
         </div>

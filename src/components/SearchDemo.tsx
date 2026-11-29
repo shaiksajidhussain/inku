@@ -1,15 +1,16 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { Search, Package, CheckCircle2 } from 'lucide-react'
+import { Cover } from './art/Covers'
 
-const QUERY = 'sky harbor chronicles'
+const QUERY = 'orbit zero'
 const results = [
-  { name: 'Source A', note: 'Installed', chapters: 42 },
-  { name: 'Source B', note: 'Not installed · preview', chapters: 87 },
-  { name: 'Source C', note: 'Not installed · preview', chapters: 31 },
+  { name: 'Source A', note: 'Installed', chapters: 42, cover: 'orbit' },
+  { name: 'Source B', note: 'Not installed · preview', chapters: 87, cover: 'orbit' },
+  { name: 'Source C', note: 'Not installed · preview', chapters: 31, cover: 'orbit' },
 ]
 
-/** Illustrative typing + results demo (fictional title and sources). Plays once when scrolled into view. */
+/** Illustrative typing + results demo (fictional title, cover and sources). Plays once when scrolled into view. */
 export default function SearchDemo() {
   const reduce = useReducedMotion()
   const [typed, setTyped] = useState(reduce ? QUERY : '')
@@ -33,14 +34,14 @@ export default function SearchDemo() {
         <AnimatePresence>
           {results.slice(0, shown).map(r => (
             <motion.div key={r.name} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-3">
-              <div className="h-14 w-10 shrink-0 rounded-lg bg-gradient-to-br from-accent/40 to-ink-2" aria-hidden />
+              <Cover id={r.cover} className="h-14 w-10 shrink-0 overflow-hidden rounded-md" />
               <div className="min-w-0 flex-1"><p className="truncate">{r.name}</p><p className="flex items-center gap-1.5 text-xs text-fg-mute">{r.note.startsWith('Installed') ? <CheckCircle2 size={12} aria-hidden /> : <Package size={12} aria-hidden />}{r.note}</p></div>
               <span className="text-sm tabular-nums text-fg-dim">{r.chapters} ch.</span>
             </motion.div>
           ))}
         </AnimatePresence>
       </div>
-      <p className="mt-4 text-xs text-fg-mute">Illustrative demonstration with a fictional title and sources. Results depend on the compatible repositories you add.</p>
+      <p className="mt-4 text-xs text-fg-mute">Illustrative demonstration with a fictional title, cover and sources. Results depend on the compatible repositories you add.</p>
     </motion.div>
   )
 }

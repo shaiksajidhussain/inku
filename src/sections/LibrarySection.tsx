@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ShelfArt } from '../components/art/Svgs'
+import IllustrativeLibrary from '../components/IllustrativeLibrary'
 import SectionHeading from '../components/SectionHeading'
 import Reveal from '../components/Reveal'
 
@@ -32,7 +32,7 @@ export default function LibrarySection() {
             </AnimatePresence>
           </div>
         </div>
-        <Reveal><div className="glass p-6 sm:p-10"><ShelfArt className="w-full" /></div></Reveal>
+        <Reveal><IllustrativeLibrary /></Reveal>
       </div>
     </section>
   )
