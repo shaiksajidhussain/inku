@@ -13,7 +13,7 @@ export default function Privacy() {
       <p className="mt-4 text-sm text-fg-mute">Draft for legal review before publication. Describes the INKU 1.0.0 RC.6.2 test build and this website as audited on 2026-11-29. {site.release.date ? `Release date ${site.release.date}.` : ''}</p>
 
       <S t="The short version">
-        <p>INKU is a local-first manga reader. Your library, history and settings are stored on your iPhone. The app has no INKU account, no INKU server, no advertising or tracking SDKs and no analytics or telemetry. It contacts only the services you choose to use (below). We cannot promise anonymity, zero network activity or zero risk.</p>
+        <p>INKU is a local-first manga reader. Your library, history and settings are stored on your device (iPhone or Android). The app has no INKU account, no INKU server, no advertising or tracking SDKs and no analytics or telemetry. It contacts only the services you choose to use (below). We cannot promise anonymity, zero network activity or zero risk.</p>
       </S>
       <S t="What the app stores on your device">
         <ul className="list-disc space-y-1 pl-5"><li>Library, categories, favourites, reading statuses and notes.</li><li>Reading history, progress, bookmarks, reading statistics, goals and milestones — calculated locally.</li><li>Source Health ratings and Source Preferences — calculated and stored locally from your own requests (INKU does not probe sources in the background).</li><li>Downloaded chapters, imported CBZ/ZIP files, installed extensions and added repositories.</li><li>Themes and preferences.</li><li>Optional AniList / MyAnimeList sign-in tokens, in the iOS Keychain.</li></ul>

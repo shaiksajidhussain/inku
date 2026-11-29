@@ -32,15 +32,32 @@ const altStoreTrouble = [
   { q: '“Could not find AltServer”', a: 'AltServer must be running on the same Wi-Fi network as the iPhone. Use USB if Wi-Fi is restricted, though background refresh over Wi-Fi may then not work.' },
 ]
 
+const androidTrouble = [
+  { q: '“For your security, your phone is not allowed to install unknown apps from this source”', a: 'Android asks you to allow the app you opened the APK from (your browser or Files app) to install apps. Tap Settings in the prompt, turn on “Allow from this source”, go back and tap Install again. On some phones it is under Settings → Apps → Special app access → Install unknown apps.' },
+  { q: 'Play Protect shows “Blocked by Play Protect” or “App not scanned”', a: 'The beta is not distributed through Google Play, so Play Protect cannot recognise it. If you downloaded it from the link published on this site, tap “More details” → “Install anyway”. If the prompt offers “Scan app” you can choose that first. Never install an INKU APK from anywhere else.' },
+  { q: '“App not installed” or “There was a problem parsing the package”', a: 'The download may be incomplete (re-download and compare the SHA-256), or your phone is 32-bit or older than the minimum Android version. INKU Android needs a 64-bit ARM phone running Android 10 or later.' },
+  { q: '“App not installed as package conflicts with an existing package”', a: 'Another build of INKU signed with a different key is already installed. Back up from inside that build (More → Backup), uninstall it, then install this APK and restore the backup.' },
+  { q: 'The download finished but I cannot find the file', a: 'Open the Files or Downloads app on your phone and look in the Downloads folder, or tap the download notification.' },
+  { q: 'Sources show errors or load nothing', a: 'INKU contains no manga. Add a repository under More → Extensions → Repositories and install extensions. Some sources are protected by a verification wall or have gone offline; Source Health shows what the app has actually observed.' },
+]
+
 export default function Install() {
-  useMeta('Install INKU with SideStore or AltStore — INKU', 'Step-by-step guides for installing the INKU IPA with SideStore or AltStore Classic, based on the official documentation.')
-  const [tab, setTab] = useState<'sidestore' | 'altstore'>('sidestore')
+  useMeta('Install INKU on iPhone or Android — INKU', 'Step-by-step guides for installing INKU on Android (APK) and on iPhone with SideStore or AltStore Classic, based on the official documentation.')
+  const [tab, setTab] = useState<'android' | 'sidestore' | 'altstore'>('android')
   return (
     <article className="container-x max-w-3xl pb-24 pt-32 sm:pt-40">
       <p className="eyebrow">Install guide</p>
-      <h1 className="h-display mt-3">Install INKU with SideStore or AltStore</h1>
-      <p className="lead mt-4">INKU is a test build distributed as an unsigned IPA. TestFlight is coming soon; until then you can sideload it with your own Apple ID.</p>
+      <h1 className="h-display mt-3">Install INKU</h1>
+      <p className="lead mt-4">INKU is available as an Android beta (APK) and as an iPhone test build (unsigned IPA). Pick your device below. TestFlight for iPhone is coming soon.</p>
 
+      <div role="tablist" aria-label="Install method" className="mt-10 flex flex-wrap gap-2">
+        {(['android', 'sidestore', 'altstore'] as const).map(t => (
+          <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)}
+            className={`rounded-full border px-5 py-2 text-sm ${tab === t ? 'border-accent bg-accent/15' : 'border-white/10 text-fg-dim hover:bg-white/5'}`}>{t === 'android' ? 'Android (APK)' : t === 'sidestore' ? 'iPhone · SideStore' : 'iPhone · AltStore'}</button>
+        ))}
+      </div>
+
+      {tab !== 'android' && <>
       <div className="glass mt-8 flex gap-3 border-amber-300/30 p-5 text-sm text-fg-dim" role="note">
         <AlertTriangle size={18} className="mt-0.5 shrink-0 text-amber-300" aria-hidden />
         <div className="space-y-2">
@@ -57,14 +74,45 @@ export default function Install() {
         <li><strong className="text-fg">Developer Mode</strong> must be enabled on iOS 16 and later (Settings → Privacy &amp; Security → Developer Mode); the device restarts.</li>
       </ul>
 
-      <div role="tablist" aria-label="Sideloading tool" className="mt-10 flex gap-2">
-        {(['sidestore', 'altstore'] as const).map(t => (
-          <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)}
-            className={`rounded-full border px-5 py-2 text-sm ${tab === t ? 'border-accent bg-accent/15' : 'border-white/10 text-fg-dim hover:bg-white/5'}`}>{t === 'sidestore' ? 'SideStore (recommended)' : 'AltStore Classic'}</button>
-        ))}
-      </div>
+      </>}
 
-      {tab === 'sidestore' ? (
+      {tab === 'android' ? (
+        <section role="tabpanel" aria-label="Android install guide" className="mt-8">
+          <h2 className="font-display text-2xl">Android (APK)</h2>
+          <p className="mt-3 text-fg-dim">The Android beta is a normal APK file. You install it yourself, without Google Play, and Android asks for a one-time permission. {site.links.apk ? '' : 'The download is not published yet.'}</p>
+          <div className="glass mt-6 flex gap-3 border-amber-300/30 p-5 text-sm text-fg-dim" role="note">
+            <AlertTriangle size={18} className="mt-0.5 shrink-0 text-amber-300" aria-hidden />
+            <div className="space-y-2">
+              <p><strong className="text-fg">This is a beta.</strong> It has been tested on an Android emulator, not yet on a wide range of phones. Expect rough edges and report problems from the Support page.</p>
+              <p>Only install the APK from the link on this site, and check the checksum below. INKU contains no manga: you add extension repositories yourself.</p>
+            </div>
+          </div>
+          <h3 className="mt-8 font-display text-xl">Requirements</h3>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-fg-dim"><li>Android {site.android.minAndroid} or later.</li><li>A 64-bit ARM phone or tablet ({site.android.abi}). Most phones from the last several years qualify; x86 emulators and 32-bit devices are not supported.</li><li>About 150 MB of free space for the app and its first downloads, plus space for any chapters you save.</li></ul>
+          <h3 className="mt-8 font-display text-xl">1 · Install</h3>
+          <Steps items={[
+            <>Back up first if you already use INKU: <em>More → Backup → Export Backup</em> (Beta builds can update in place, but a backup is cheap insurance).</>,
+            <>On your Android phone, download <strong className="text-fg">INKU-Android-{site.android.version.replace('1.0.0 Beta ', '1.0.0-beta.')}.apk</strong> from the Downloads section of this site{site.links.apk ? '' : ' (not published yet)'}. If the link opens a Google Drive page, tap Download and, if Drive says it cannot scan the file for viruses, tap “Download anyway”.</>,
+            <>Optional but recommended: verify the file. The SHA-256 is <code className="break-all font-mono text-xs text-fg">{site.android.sha256}</code>. On the phone you can use a checksum app, or on a computer run <code className="font-mono text-xs text-fg">shasum -a 256 &lt;file&gt;</code> (macOS/Linux) or <code className="font-mono text-xs text-fg">Get-FileHash &lt;file&gt;</code> (Windows PowerShell).</>,
+            <>Open the downloaded file (tap the download notification, or find it in Files → Downloads). Android will say your phone is not allowed to install unknown apps from this source. Tap <em>Settings</em>, turn on <em>Allow from this source</em> for your browser or Files app, go back, and tap <em>Install</em>.</>,
+            <>If <strong className="text-fg">Play Protect</strong> warns about the app, that is because the beta is not on Google Play. Tap <em>More details → Install anyway</em>.</>,
+            <>Tap <em>Open</em>. INKU asks for notification permission only when you first download a chapter or turn on new-chapter alerts; you can decline and everything still works.</>,
+          ]} />
+          <h3 className="mt-8 font-display text-xl">2 · Add your sources</h3>
+          <Steps items={[
+            <>Open <em>More → Extensions → Repositories</em> and add an Aidoku-compatible repository (tap Add next to a listed default, or paste your own HTTPS address).</>,
+            <>Open <em>Browse</em>, choose a language, and tap <em>Get</em> next to an extension. Open it from <em>Installed</em> to browse its manga, use its filters and search.</>,
+          ]} />
+          <h3 className="mt-8 font-display text-xl">Updating</h3>
+          <ul className="mt-2 list-disc space-y-2 pl-5 text-fg-dim"><li>Download the newer APK and open it. Android installs it over the old one and keeps your library, progress, downloads and settings, because every INKU beta is signed with the same key.</li><li>If Android refuses with a “package conflicts” message, the installed build was signed with a different key: export a backup, uninstall, install the new APK, then restore the backup.</li></ul>
+          <h3 className="mt-8 font-display text-xl">Uninstalling</h3>
+          <p className="mt-3 text-fg-dim">Touch and hold the INKU icon → App info → Uninstall. This removes the library, downloads and settings from the phone. INKU keeps no cloud copy, so export a backup first if you want to keep your data.</p>
+          <h3 className="mt-8 font-display text-xl">What to know</h3>
+          <ul className="mt-2 list-disc space-y-2 pl-5 text-fg-dim"><li>Backups are compatible with the iPhone app’s backup file, so you can move a library between the two. Tracker sign-in details are never included in a backup.</li><li>INKU runs extensions inside restricted sandboxes and sends their network requests through its own checks. Extensions for other apps (for example Mihon or Tachiyomi APKs) are not supported and are never loaded.</li><li>New-chapter checks run when you open the app or refresh the library, not in the background.</li><li>INKU is independent and not affiliated with any content source.</li></ul>
+          <h3 className="mb-3 mt-8 font-display text-xl">Troubleshooting</h3>
+          <FAQ items={androidTrouble} />
+        </section>
+      ) : tab === 'sidestore' ? (
         <section role="tabpanel" aria-label="SideStore guide" className="mt-8">
           <h2 className="font-display text-2xl">SideStore</h2>
           <p className="mt-3 text-fg-dim">SideStore is an iOS app that sideloads apps using only your Apple ID: it re-signs them with a personal development certificate and uses LocalDevVPN to install them. After the initial setup it needs no computer, only Wi-Fi. It is a community fork of AltStore. Official site: {ext('https://sidestore.io/', 'sidestore.io')} · docs: {ext('https://docs.sidestore.io/docs/installation/prerequisites', 'prerequisites')}, {ext('https://docs.sidestore.io/docs/installation/install', 'install')}.</p>
@@ -115,13 +163,15 @@ export default function Install() {
         </section>
       )}
 
-      <h2 className="mb-3 mt-14 font-display text-2xl">Known limitations of this test build</h2>
+      {tab !== 'android' && <>
+      <h2 className="mb-3 mt-14 font-display text-2xl">Known limitations of the iPhone test build</h2>
       <ul className="list-disc space-y-2 pl-5 text-fg-dim">
         <li>It is a release candidate that is still being tested; it has been verified on a simulator and limited iPhone testing, not exhaustively.</li>
         <li>Content comes from third-party sources you add. INKU does not host manga, and availability depends on those providers.</li>
         <li>Source switching, Undo and chapter coverage are best-effort and cannot guarantee a perfect match for every title.</li>
         <li>Smart Discovery runs compatible third-party extensions in a restricted temporary sandbox. A known network-safety limitation (DNS rebinding) is only partly mitigated.</li>
       </ul>
+      </>}
       <p className="mt-8 text-sm text-fg-mute">Back to <Link to="/#downloads" className="text-accent underline underline-offset-4">Downloads</Link> · <Link to="/support" className="text-accent underline underline-offset-4">Support</Link></p>
     </article>
   )

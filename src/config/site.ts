@@ -13,6 +13,7 @@ export const site = {
   links: {
     testflight: '',            // e.g. 'https://testflight.apple.com/join/XXXXXXX'
     ipa: 'https://drive.google.com/uc?export=download&id=1bcXVEDD1t6KlpsVG4Kg3DHJyDzICVs7G', // direct-download form of the Google Drive share link. Set '' to show "Coming soon".
+    apk: 'https://drive.usercontent.google.com/download?id=1IghkrCi7FQfZgxdje5lFJb49vqz3vQvh&export=download&confirm=t', // Android APK on Google Drive (direct download, skips the virus-scan page). Share page: https://drive.google.com/file/d/1IghkrCi7FQfZgxdje5lFJb49vqz3vQvh/view  Set '' to show "Coming soon".
     github: '',                // shown in the footer only when set
     social: { x: '', instagram: '', discord: '' } as Record<string, string>,
   },
@@ -31,6 +32,23 @@ export const site = {
       { version: '1.0.0 RC.6.2', date: '', items: ['Smart Discovery results open a preview with the real chapter list before installing anything.', 'Compare compatible sources, including ones you have not installed yet.', 'Recommendations rank sources by chapter coverage first.'] },
       { version: '1.0.0 RC.6', date: '', items: ['Source Intelligence: edition comparison, chapter gap finder, observed source health, source switching with undo.'] },
       { version: '1.0.0 RC.5', date: '', items: ['Universal Search across installed sources and Smart Discovery across compatible repositories.'] },
+    ] as { version: string; date: string; items: string[] }[],
+  },
+
+  /** Android beta. Verified against dist/INKU-Android-1.0.0-beta.2.1.apk (inku-android repo). Shown on the site only once links.apk is set. */
+  android: {
+    version: '1.0.0 Beta 2.1',
+    versionCode: '3',
+    applicationId: 'com.inku.reader',
+    status: 'Beta (test build)',
+    apkSize: '42.1 MB',          // 44105659 bytes
+    sha256: '20e88319a8bc7390816da912c31d91a7f7b83027e0fc34697a719f0fe377053c',
+    minAndroid: '10 (API 29)',
+    abi: 'arm64-v8a (64-bit ARM phones and tablets)',
+    signer: 'fa5a981ba3f1b098ebd1032b552597c66279e6c81cd364fd56475fb9abc84345',
+    notes: [
+      { version: '1.0.0 Beta 2.1', date: '', items: ['iPhone-matching interface: grouped More menu, Downloads, Discover, Library, Statistics, Home hero, Details and Reader.', 'Extensions screen with Installed, Browse and Repositories, source browsing with each extension’s filters.', 'Logo launch animation, skeleton loading and Aurora backgrounds.'] },
+      { version: '1.0.0 Beta 2', date: '', items: ['Aidoku 0.7+ and experimental Paperback extensions, Smart Discovery, source comparison and switching with undo.', 'Downloads with offline reading, new-chapter checks, AniList and MyAnimeList linking, backups compatible with the iOS app.'] },
     ] as { version: string; date: string; items: string[] }[],
   },
 

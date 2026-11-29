@@ -1,7 +1,7 @@
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { Download, Plane } from 'lucide-react'
+import { Download, Plane, Smartphone } from 'lucide-react'
 import PhoneMockup from '../components/PhoneMockup'
 import { site } from '../config/site'
 
@@ -29,8 +29,11 @@ export default function Hero() {
           {site.links.ipa
             ? <a href={site.links.ipa} download className="btn-ghost w-full sm:w-auto"><Download size={16} aria-hidden />Download IPA</a>
             : <Link to="/#downloads" className="btn-ghost w-full sm:w-auto"><Download size={16} aria-hidden />Download IPA</Link>}
+          {site.links.apk
+            ? <a href={site.links.apk} className="btn-ghost w-full sm:w-auto"><Smartphone size={16} aria-hidden />Android APK</a>
+            : <Link to="/#downloads" className="btn-ghost w-full sm:w-auto"><Smartphone size={16} aria-hidden />Android APK</Link>}
         </motion.div>
-        <p className="mt-4 text-xs text-fg-mute">{site.release.status} · Requires iOS {site.release.minIOS}+ · iPhone</p>
+        <p className="mt-4 text-xs text-fg-mute">iPhone: {site.release.status} · iOS {site.release.minIOS}+ &nbsp;·&nbsp; Android: {site.android.status} · Android {site.android.minAndroid}+</p>
       </div>
 
       <div className="container-x relative mt-16 sm:mt-20">

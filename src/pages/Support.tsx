@@ -9,6 +9,7 @@ const faq = [
   { q: 'Which extension formats are supported?', a: 'INKU supports compatible Aidoku (0.7+) sources. Paperback support is experimental and off by default. Other ecosystems are not supported.' },
   { q: 'Will I lose my progress if I switch sources?', a: 'Switching keeps your library entry, favourite, categories, progress and bookmarks where chapters can be matched, asks you about ambiguous chapters, and offers Undo. It cannot guarantee a perfect match for every title.' },
   { q: 'How do I back up my library?', a: 'Open More → Backup to create or restore a backup file.' },
+  { q: 'How do I install INKU on Android?', a: 'Download the APK, allow installs from your browser or Files app when Android asks, then open the file. See the Install guide for the full steps, checksum verification and updating.' },
   { q: 'Why can’t I install the IPA from Safari?', a: 'iOS only installs signed apps. Use TestFlight when available, or sign the IPA with a compatible sideloading tool.' },
 ]
 
