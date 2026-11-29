@@ -25,3 +25,4 @@ _private/
 .DS_Store
 .idea
 .vscode
+release/

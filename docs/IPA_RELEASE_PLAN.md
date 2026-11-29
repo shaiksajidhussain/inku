@@ -21,9 +21,9 @@ A **GitHub Release** on `shaiksajidhussain/inku` (the website repo). The IPA is 
 - Release tag: `ipa-1.0.0-rc.6.2` (distinct from the native app's `v1.0.0-rc.N` tags)
 - Release title: **INKU 1.0.0 RC.6.2 (build 9) — unsigned test build**
 - Mark as **pre-release**
-- Assets: `INKU-1.0.0-rc.6.2-unsigned.ipa` and `INKU-1.0.0-rc.6.2-unsigned.ipa.sha256`
+- Assets: `INKU.ipa` and `INKU.ipa.sha256` (a fixed file name; the version lives in the release tag and title)
 - Asset URL pattern (set in `src/config/site.ts → links.ipa` only after approval):
-  `https://github.com/shaiksajidhussain/inku/releases/download/ipa-1.0.0-rc.6.2/INKU-1.0.0-rc.6.2-unsigned.ipa`
+  `https://github.com/shaiksajidhussain/inku/releases/download/ipa-1.0.0-rc.6.2/INKU.ipa`
 
 ## Release notes (draft)
 > **INKU 1.0.0 RC.6.2 (build 9)** — unsigned test build for sideloading. Requires iPhone with iOS 26.0 or later.
@@ -40,15 +40,16 @@ A **GitHub Release** on `shaiksajidhussain/inku` (the website repo). The IPA is 
 > **SHA-256** `5d8a290b5544cf527575e3aeed5d2702e5cf3e09279e68a7c0f2436c7cdee917`
 
 ## Commands (run only after approval)
+The renamed copy is prepared locally in `release/` (git-ignored): `release/INKU.ipa` and `release/INKU.ipa.sha256`.
 ```sh
-cd <folder containing the IPA>
-cp INKU-1.0.0-rc.6.2-test-unsigned.ipa INKU-1.0.0-rc.6.2-unsigned.ipa
-shasum -a 256 INKU-1.0.0-rc.6.2-unsigned.ipa | tee INKU-1.0.0-rc.6.2-unsigned.ipa.sha256
-gh release create ipa-1.0.0-rc.6.2 INKU-1.0.0-rc.6.2-unsigned.ipa INKU-1.0.0-rc.6.2-unsigned.ipa.sha256 \
+cd /Users/sanju/Desktop/sanju_space/Personal_Space/Dev/inku-website/release
+shasum -a 256 -c INKU.ipa.sha256            # must print: INKU.ipa: OK
+gh release create ipa-1.0.0-rc.6.2 INKU.ipa INKU.ipa.sha256 \
   --repo shaiksajidhussain/inku --prerelease \
-  --title "INKU 1.0.0 RC.6.2 (build 9) — unsigned test build" --notes-file RELEASE_NOTES.md
+  --title "INKU 1.0.0 RC.6.2 (build 9) — unsigned test build" --notes-file ../docs/RELEASE_NOTES_DRAFT.md
 ```
-Then set in `src/config/site.ts`: `links.ipa`, `release.date`, and redeploy. The download card shows "Coming soon" until `links.ipa` is non-empty.
+(No `gh`? Use GitHub → Releases → Draft a new release, tag `ipa-1.0.0-rc.6.2`, tick "pre-release", drag in both files.)
+Then set in `src/config/site.ts`: `links.ipa` to the asset URL above, `release.date`, and push. The download card shows "Coming soon" until `links.ipa` is non-empty.
 
 ## Updating later
 Publish a new release per build; keep old ones. In-app data survives an update when the same bundle ID is re-sideloaded over the existing app (SideStore FAQ); always tell users to back up first.
