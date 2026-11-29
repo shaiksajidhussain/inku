@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react'
 import { useMeta } from '../hooks/useMeta'
 import Hero from '../sections/Hero'
 import Intro from '../sections/Intro'
+import CoverShelf from '../components/CoverShelf'
 import Discovery from '../sections/Discovery'
 import Intelligence from '../sections/Intelligence'
 import Reading from '../sections/Reading'
@@ -18,6 +19,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <CoverShelf />
       <Intro />
       <Discovery />
       <Sources />

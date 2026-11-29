@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { Sparkles } from 'lucide-react'
+import { Cover } from './art/Covers'
 
 interface Src { name: string; chapters: number; latest: string; reliability: string; best?: boolean }
 const sources: Src[] = [
@@ -12,7 +13,7 @@ export default function SourceComparison() {
   return (
     <div className="glass p-5 sm:p-8" role="group" aria-label="Illustrative source comparison">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
-        <p className="font-display text-lg">Compare editions</p>
+        <div className="flex items-center gap-3"><Cover id="orbit" className="h-14 w-10 shrink-0 overflow-hidden rounded-md" /><div><p className="font-display text-lg">Compare editions</p><p className="text-xs text-fg-mute">Orbit Zero (fictional)</p></div></div>
         <span className="rounded-full border border-white/15 px-3 py-1 text-[11px] uppercase tracking-widest text-fg-mute">Illustrative data</span>
       </div>
       <div className="space-y-4">

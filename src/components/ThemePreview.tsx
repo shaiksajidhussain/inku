@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
+import { Cover } from './art/Covers'
 
 interface Theme { id: string; name: string; bg: string; a: string; b: string; accent: string }
 const themes: Theme[] = [
@@ -23,7 +24,7 @@ export default function ThemePreview() {
           <div><p className="text-[11px] uppercase tracking-[0.25em]" style={{ color: t.accent }}>Continue reading</p>
             <p className="mt-2 font-display text-3xl sm:text-4xl">Your story, your light.</p></div>
           <div className="flex items-end justify-between gap-4">
-            <div className="glass flex-1 p-4"><div className="h-2 w-2/3 rounded-full bg-white/20" /><div className="mt-2 h-2 w-1/2 rounded-full bg-white/10" /><div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/10"><motion.div className="h-full rounded-full" animate={{ backgroundColor: t.accent }} style={{ width: '62%' }} /></div></div>
+            <div className="glass flex flex-1 items-center gap-3 p-3"><Cover id="orbit" className="h-16 w-11 shrink-0 overflow-hidden rounded-md" /><div className="min-w-0 flex-1"><p className="truncate font-display text-sm">Orbit Zero</p><p className="text-[11px] text-fg-mute">Ch. 12 · illustrative</p><div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10"><motion.div className="h-full rounded-full" animate={{ backgroundColor: t.accent }} style={{ width: '62%' }} /></div></div></div>
             <motion.span className="rounded-full px-5 py-2.5 text-sm font-medium text-ink" animate={{ backgroundColor: t.accent }}>Continue</motion.span>
           </div>
         </div>
