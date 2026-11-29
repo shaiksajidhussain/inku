@@ -6,6 +6,9 @@ import Discovery from '../sections/Discovery'
 import Intelligence from '../sections/Intelligence'
 import Reading from '../sections/Reading'
 import Personalisation from '../sections/Personalisation'
+import Sources from '../sections/Sources'
+import SourceHealth from '../sections/SourceHealth'
+import LibrarySection from '../sections/LibrarySection'
 
 // Below-the-fold sections are split into a lazy chunk to keep the initial JavaScript small.
 const Rest = lazy(() => import('./HomeRest'))
@@ -17,8 +20,11 @@ export default function Home() {
       <Hero />
       <Intro />
       <Discovery />
+      <Sources />
       <Intelligence />
+      <SourceHealth />
       <Reading />
+      <LibrarySection />
       <Personalisation />
       <Suspense fallback={<div className="min-h-[40vh]" />}><Rest /></Suspense>
     </>

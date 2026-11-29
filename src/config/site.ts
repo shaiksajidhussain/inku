@@ -44,6 +44,8 @@ export const site = {
     offline:            { enabled: true },
     statistics:         { enabled: true },
     backup:             { enabled: true },
+    library:            { enabled: true },
+    dataOwnership:      { enabled: true },
   },
 } as const
 

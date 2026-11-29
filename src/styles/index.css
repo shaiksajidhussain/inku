@@ -32,3 +32,19 @@ body { @apply bg-ink text-fg font-sans antialiased; overflow-x: hidden; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
 }
+
+/* Animated SVG art (CSS only; the global reduced-motion rule above freezes these). */
+.svg-orbit-a { transform-origin: 160px 160px; animation: svgSpin 48s linear infinite; }
+.svg-orbit-b { transform-origin: 160px 160px; animation: svgSpin 32s linear infinite reverse; }
+.svg-orbit-c { transform-origin: 160px 160px; animation: svgSpin 22s linear infinite; }
+.svg-pulse { transform-box: fill-box; transform-origin: center; animation: svgPulse 3.6s ease-out infinite; }
+.svg-pulse-2 { animation-delay: 1.2s; }
+.svg-pulse-3 { animation-delay: 2.4s; }
+.svg-flow { stroke-dasharray: 6 8; animation: svgFlow 1.6s linear infinite; }
+.svg-bob { transform-box: fill-box; transform-origin: bottom; animation: svgBob 4.5s ease-in-out infinite; }
+.svg-blink { animation: svgBlink 2.4s ease-in-out infinite; }
+@keyframes svgSpin { to { transform: rotate(360deg); } }
+@keyframes svgPulse { 0% { transform: scale(.55); opacity: .55; } 100% { transform: scale(1.5); opacity: 0; } }
+@keyframes svgFlow { to { stroke-dashoffset: -28; } }
+@keyframes svgBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes svgBlink { 0%,100% { opacity: .35; } 50% { opacity: 1; } }
