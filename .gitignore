@@ -26,3 +26,6 @@ _private/
 .idea
 .vscode
 release/
+
+# the one distributed IPA is tracked on purpose (served from /downloads)
+!public/downloads/INKU.ipa

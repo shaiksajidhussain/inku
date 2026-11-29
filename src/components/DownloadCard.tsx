@@ -34,7 +34,7 @@ export default function DownloadCard({ title, badge, description, cta, url, meta
       )}
       <div className="mt-7">
         {ready
-          ? <a className="btn-primary w-full" href={url} rel="noopener noreferrer">{cta}<ArrowUpRight size={16} aria-hidden /></a>
+          ? <a className="btn-primary w-full" href={url} rel="noopener noreferrer" {...(url.startsWith('/') ? { download: true } : {})}>{cta}<ArrowUpRight size={16} aria-hidden /></a>
           : <button className="btn-disabled w-full" disabled aria-disabled="true">{cta} — coming soon</button>}
       </div>
     </article>

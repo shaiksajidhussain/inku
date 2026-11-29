@@ -12,7 +12,7 @@ export const site = {
 
   links: {
     testflight: '',            // e.g. 'https://testflight.apple.com/join/XXXXXXX'
-    ipa: '',                   // e.g. 'https://yourdomain.com/downloads/INKU-1.0.0-rc.6.2.ipa' (host the file outside the JS build)
+    ipa: '/downloads/INKU.ipa', // served from public/downloads (Vercel forces a download via vercel.json). Set '' to show "Coming soon".
     github: '',                // shown in the footer only when set
     social: { x: '', instagram: '', discord: '' } as Record<string, string>,
   },
@@ -22,7 +22,7 @@ export const site = {
     build: '9',
     bundleId: 'com.inku.reader',
     status: 'Release candidate (test build)',   // shown on the downloads card
-    date: '',                  // set when the release is published
+    date: '2026-11-29',
     // Verified against dist/INKU-1.0.0-rc.6.2-test-unsigned.ipa on 2026-11-29. Shown on the site only once links.ipa is set.
     ipaSize: '4.4 MB',         // 4,612,992 bytes
     sha256: '5d8a290b5544cf527575e3aeed5d2702e5cf3e09279e68a7c0f2436c7cdee917',
