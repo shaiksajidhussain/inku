@@ -26,7 +26,9 @@ export default function Hero() {
         </motion.p>
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.4, ease }} className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link to="/#downloads" className="btn-primary w-full sm:w-auto"><Plane size={16} aria-hidden />Join TestFlight</Link>
-          <Link to="/#downloads" className="btn-ghost w-full sm:w-auto"><Download size={16} aria-hidden />Download IPA</Link>
+          {site.links.ipa
+            ? <a href={site.links.ipa} download className="btn-ghost w-full sm:w-auto"><Download size={16} aria-hidden />Download IPA</a>
+            : <Link to="/#downloads" className="btn-ghost w-full sm:w-auto"><Download size={16} aria-hidden />Download IPA</Link>}
         </motion.div>
         <p className="mt-4 text-xs text-fg-mute">{site.release.status} · Requires iOS {site.release.minIOS}+ · iPhone</p>
       </div>
