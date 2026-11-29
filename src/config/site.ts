@@ -12,7 +12,7 @@ export const site = {
 
   links: {
     testflight: '',            // e.g. 'https://testflight.apple.com/join/XXXXXXX'
-    ipa: '/downloads/INKU.ipa', // served from public/downloads (Vercel forces a download via vercel.json). Set '' to show "Coming soon".
+    ipa: 'https://drive.google.com/uc?export=download&id=1bcXVEDD1t6KlpsVG4Kg3DHJyDzICVs7G', // direct-download form of the Google Drive share link. Set '' to show "Coming soon".
     github: '',                // shown in the footer only when set
     social: { x: '', instagram: '', discord: '' } as Record<string, string>,
   },

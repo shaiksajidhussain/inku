@@ -28,7 +28,7 @@ export default function Privacy() {
         <ul className="list-disc space-y-1 pl-5"><li>No INKU account is required; there is no INKU backend or central user database.</li><li>No advertising identifier, tracking permission, advertising SDK, analytics SDK or crash-reporting service is included in the app (verified by code review of the build).</li><li>INKU does not sell or share your data because it does not receive it.</li></ul>
       </S>
       <S t="This website">
-        <p>The website is a static page. It uses no analytics, no tracking scripts, no cookies of its own and no external fonts or third-party scripts. It is hosted on Vercel, which, like any host, may keep standard server and security logs under its own privacy policy. If a download is published, it is hosted on GitHub Releases, which applies GitHub’s privacy policy. Links to external documentation (SideStore, AltStore) open those sites under their own policies.</p>
+        <p>The website is a static page. It uses no analytics, no tracking scripts, no cookies of its own and no external fonts or third-party scripts. It is hosted on Vercel, which, like any host, may keep standard server and security logs under its own privacy policy. The IPA download is hosted on Google Drive, which applies Google’s privacy policy; the source code is hosted on GitHub. Links to external documentation (SideStore, AltStore) open those sites under their own policies.</p>
       </S>
       <S t="Installing with sideloading tools">
         <p>SideStore and AltStore sign apps with your Apple ID and communicate with Apple’s services (and, for SideStore, an Anisette server). Their documentation and Apple’s policies apply; INKU is not involved in that process.</p>

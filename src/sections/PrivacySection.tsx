@@ -15,7 +15,7 @@ const who = [
   { q: 'Manga sources', a: 'When you search or read, your iPhone contacts the sources you use, and they can see ordinary network information (such as your IP address) under their own policies. INKU cannot control what a third-party source collects.' },
   { q: 'Repositories and extensions', a: 'Adding a repository or installing an extension downloads files from the repository’s host, often GitHub. Smart Discovery temporarily downloads and runs compatible extensions to search them. The built-in catalogue loads small repository icons from github.com.' },
   { q: 'Optional tracking integrations', a: 'AniList and MyAnimeList are only contacted if you choose to connect them. Their tokens are kept in the iOS Keychain, and their own privacy policies apply.' },
-  { q: 'This website, GitHub and Vercel', a: 'This site is static, uses no analytics, cookies or external fonts, and is hosted on Vercel, which may keep standard server logs. Releases are hosted on GitHub. Both apply their own privacy policies.' },
+  { q: 'This website, GitHub, Vercel and Google Drive', a: 'This site is static, uses no analytics, cookies or external fonts, and is hosted on Vercel, which may keep standard server logs. The IPA download is hosted on Google Drive and the code on GitHub. Each applies its own privacy policy.' },
   { q: 'Installing with SideStore or AltStore', a: 'Sideloading tools sign the app with your Apple ID and talk to Apple’s services and, for SideStore, an Anisette server. Their documentation and Apple’s policies apply.' },
 ]
 

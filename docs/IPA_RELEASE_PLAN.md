@@ -1,4 +1,8 @@
-# IPA distribution plan (GitHub Releases) — DRAFT, nothing published
+# IPA distribution plan
+
+> **Current state:** the RC.6.2 IPA is distributed through a Google Drive direct-download link configured in `src/config/site.ts → links.ipa` (verified: same size and SHA-256). The GitHub Releases plan below remains the alternative for later builds.
+
+# (Alternative) GitHub Releases plan
 
 **Do not publish until the release security and licensing audit is complete** (see the native repo `Docs/PUBLIC_RELEASE_BLOCKERS.md`) and the owner approves.
 
