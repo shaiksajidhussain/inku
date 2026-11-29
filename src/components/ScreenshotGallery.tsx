@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
-import { screenshots as allShots, shotAvailable, type ScreenshotCategory } from '../config/site'
+import { screenshots as allShots, shotVisible, type ScreenshotCategory } from '../config/site'
 
-const screenshots = import.meta.env.DEV ? allShots : allShots.filter(s => shotAvailable(s.file))
+const screenshots = allShots.filter(s => shotVisible(s.file))
 import PhoneMockup, { Shot } from './PhoneMockup'
 
 const cats: ('All' | ScreenshotCategory)[] = ['All', ...Array.from(new Set(screenshots.map(s => s.category)))]

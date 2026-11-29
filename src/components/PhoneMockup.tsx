@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { assetUrl, shotAvailable } from '../config/site'
+import { assetUrl, shotVisible } from '../config/site'
 
 /** Placeholder shown until the real screenshot file exists. Clearly labelled — never presented as a real screenshot. */
 export function ShotPlaceholder({ file, label }: { file: string; label?: string }) {
@@ -15,7 +15,7 @@ export function ShotPlaceholder({ file, label }: { file: string; label?: string 
 /** Image that falls back to the placeholder when the file is missing. */
 export function Shot({ file, alt, label, eager = false }: { file: string; alt: string; label?: string; eager?: boolean }) {
   const [failed, setFailed] = useState(false)
-  if (failed || (!import.meta.env.DEV && !shotAvailable(file))) return <ShotPlaceholder file={file} label={label} />
+  if (failed || !shotVisible(file)) return <ShotPlaceholder file={file} label={label} />
   return <img src={assetUrl(`screenshots/${file}`)} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async"
     onError={() => setFailed(true)} className="h-full w-full object-cover" />
 }
@@ -23,7 +23,7 @@ export function Shot({ file, alt, label, eager = false }: { file: string; alt: s
 /** Reusable iPhone frame. Replace the screenshot by dropping `file` into public/assets/screenshots/. */
 export default function PhoneMockup({ file, alt, label, className = '', eager = false, float = false }:
   { file: string; alt: string; label?: string; className?: string; eager?: boolean; float?: boolean }) {
-  if (!import.meta.env.DEV && !shotAvailable(file)) return null     // never ship placeholders
+  if (!shotVisible(file)) return null     // placeholders only with ?placeholders in dev
   return (
     <div className={`${float ? 'animate-float' : ''} ${className}`}>
       <div className="relative aspect-[1206/2622] w-full rounded-[2.6rem] border border-white/15 bg-black p-[7px] shadow-[0_30px_80px_-20px_rgba(167,139,250,0.35)]">

@@ -59,6 +59,10 @@ export interface Shot { id: string; category: ScreenshotCategory; file: string; 
  */
 export const availableScreenshots: string[] = ['statistics.webp', 'themes.webp', 'source-preferences.webp', 'source-health.webp', 'backup.webp', 'about.webp']
 export const shotAvailable = (file: string) => availableScreenshots.includes(file)
+/** Dev only: open the site with ?placeholders to see labelled placeholders for screenshots that are not published yet. Never in production. */
+export const showPlaceholders = () => import.meta.env.DEV && typeof location !== 'undefined' && new URLSearchParams(location.search).has('placeholders')
+/** True when this screenshot should be rendered at all. */
+export const shotVisible = (file: string) => shotAvailable(file) || showPlaceholders()
 
 export const screenshots: Shot[] = [
   // Needs licensed/original demo content before it can be published (see ASSETS.md):
