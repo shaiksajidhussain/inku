@@ -7,7 +7,7 @@ export const site = {
   japaneseName: 'インク',
   tagline: 'Stories beyond pages.',
   description: 'A premium manga experience.',
-  url: 'https://inku.vercel.app',   // placeholder until the real vercel.app / custom domain is known; drives canonical, OG, sitemap and robots at build time
+  url: 'https://inku-beta.vercel.app',   // live Vercel URL; drives canonical, Open Graph, sitemap and robots at build time
   supportEmail: '',            // e.g. 'support@yourdomain.com' — empty shows "coming soon"
 
   links: {
