@@ -1,0 +1,27 @@
+# dependencies / build output
+node_modules
+dist
+*.tsbuildinfo
+.vercel
+# environment and secrets
+.env
+.env.*
+!.env.example
+# Apple signing material — never commit
+*.p12
+*.p8
+*.cer
+*.certSigningRequest
+*.mobileprovision
+*.provisionprofile
+*.pem
+*.key
+# distribution binaries belong in GitHub Releases, not git
+*.ipa
+*.xcarchive
+# local-only material
+_private/
+*.log
+.DS_Store
+.idea
+.vscode
