@@ -12,23 +12,24 @@ export const site = {
 
   links: {
     testflight: '',            // e.g. 'https://testflight.apple.com/join/XXXXXXX'
-    ipa: 'https://drive.google.com/uc?export=download&id=1UjglS1OAiX_MJe0koGuzWdkqDtxS4Igm', // direct-download form of the Google Drive share link. Set '' to show "Coming soon".
+    ipa: 'https://drive.google.com/uc?export=download&id=12Nm4XjMHtgLbBN8bMK_A6ZZnLAWmr2MB', // direct-download form of the Google Drive share link. Set '' to show "Coming soon".
     apk: 'https://drive.usercontent.google.com/download?id=18DRuawFIzleSFmjqvV0XzCxP-387vpL0&export=download&confirm=t', // Android APK on Google Drive (direct download, skips the virus-scan page). Share page: https://drive.google.com/file/d/18DRuawFIzleSFmjqvV0XzCxP-387vpL0/view  Set '' to show "Coming soon".
     github: '',                // shown in the footer only when set
     social: { x: '', instagram: '', discord: '' } as Record<string, string>,
   },
 
   release: {
-    version: '1.0.0 (build 12)',
+    version: '1.1.0 Cloud Beta 1 (build 14)',
     build: '9',
     bundleId: 'com.inku.reader',
     status: 'Release candidate (test build)',   // shown on the downloads card
     date: '2026-11-29',
-    // Verified against dist/INKU-1.0.0-build12-unsigned.ipa on 2026-11-30. Shown on the site only once links.ipa is set.
-    ipaSize: '4.4 MB',         // 4,654,412 bytes
-    sha256: 'e98a94d91487779ca4e7c63050cde84e498a49a24b2a0fcd4ca8fc0965e71e55',
+    // Verified against dist/INKU-1.1.0-cloud-beta.1-test-unsigned.ipa on 2026-11-30. Shown on the site only once links.ipa is set.
+    ipaSize: '4.6 MB',         // 4,813,869 bytes
+    sha256: '2a9e65b158d5fe6799941799f3c44a39d35ad019a7ac9a5ac218b1ceb0f00718',
     minIOS: '26.0',
     notes: [
+      { version: '1.1.0 Cloud Beta 1 (build 14)', date: '', items: ['Optional INKU Account: sync your library, favourites, exact reading position, bookmarks and categories across devices.', 'Create an account with email and password, or keep using INKU without one.', 'Redesigned sign-in and create-account screens.'] },
       { version: '1.0.0 (build 12)', date: '', items: ['Reader lock: tap the lock to hide every menu, touch and hold to unlock.', 'Smoother scrolling in the vertical reader.'] },
       { version: '1.0.0 (build 11)', date: '', items: ['Opens full-screen on iPad (the iPad layout is the iPhone layout for now).'] },
       { version: '1.0.0 (build 10)', date: '', items: ['New launch animation with the INKU name, sparkles and tagline.', 'See-all arrow on every Home shelf.', 'Remove buttons for installed extensions and repositories.'] },
