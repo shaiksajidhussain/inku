@@ -1,8 +1,15 @@
 import { useEffect, useState } from 'react'
 import { API_URL, loadDownloads, type DlEntry, type Downloads } from '../config/dynamic'
 
-const SB_URL = (import.meta.env.VITE_SUPABASE_URL as string | undefined) ?? 'https://zvtqogzjdtwydrtqubti.supabase.co'
-const SB_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined   // public client key, set in Vercel env (not in git)
+const ENV_URL = import.meta.env.VITE_SUPABASE_URL as string | undefined
+const ENV_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined   // optional override; normally the public key comes from the API
+/** Public client config: build-time env if set, otherwise fetched from the backend (which already holds the publishable key). */
+async function clientConfig(): Promise<{ url: string; key: string }> {
+  if (ENV_KEY) return { url: ENV_URL ?? 'https://zvtqogzjdtwydrtqubti.supabase.co', key: ENV_KEY }
+  const r = await fetch(`${API_URL}/v1/public/config`)
+  if (!r.ok) throw new Error('Admin sign-in is not available right now. Try again shortly.')
+  const j = await r.json(); return { url: j.supabaseUrl, key: j.publishableKey }
+}
 
 /** A pasted Google Drive "share" link becomes its direct-download form. */
 function normalise(u: string): string {
@@ -31,7 +38,7 @@ export default function Admin() {
   async function login(e: React.FormEvent) {
     e.preventDefault(); setBusy(true); setMsg(null)
     try {
-      if (!SB_KEY) throw new Error('Admin sign-in is not configured (VITE_SUPABASE_PUBLISHABLE_KEY).')
+      const { url: SB_URL, key: SB_KEY } = await clientConfig()
       const r = await fetch(`${SB_URL}/auth/v1/token?grant_type=password`, { method: 'POST', headers: { apikey: SB_KEY, 'content-type': 'application/json' }, body: JSON.stringify({ email, password }) })
       const j = await r.json(); if (!r.ok || !j.access_token) throw new Error('Wrong email or password.')
       setToken(j.access_token); setPassword('')
