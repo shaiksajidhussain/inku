@@ -25,15 +25,14 @@ function merge(d: Downloads): typeof base {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const s: any = structuredClone(base)
   if (d.ios?.url) {
-    s.links.ipa = d.ios.url; s.release.version = d.ios.version
-    if (d.ios.size) s.release.ipaSize = d.ios.size
-    if (d.ios.sha256) s.release.sha256 = d.ios.sha256
+    // Anything the admin did not enter is cleared (and hidden by the cards) rather than showing details of an older build.
+    s.links.ipa = d.ios.url; s.release.version = d.ios.version; s.release.build = ''; s.release.date = ''
+    s.release.ipaSize = d.ios.size ?? ''; s.release.sha256 = d.ios.sha256 ?? ''
     if (d.ios.notes?.length) s.release.notes = [{ version: d.ios.version, date: '', items: d.ios.notes }, ...s.release.notes.filter((n: { version: string }) => n.version !== d.ios!.version)]
   }
   if (d.android?.url) {
-    s.links.apk = d.android.url; s.android.version = d.android.version
-    if (d.android.size) s.android.apkSize = d.android.size
-    if (d.android.sha256) s.android.sha256 = d.android.sha256
+    s.links.apk = d.android.url; s.android.version = d.android.version; s.android.versionCode = ''
+    s.android.apkSize = d.android.size ?? ''; s.android.sha256 = d.android.sha256 ?? ''
     if (d.android.notes?.length) s.android.notes = [{ version: d.android.version, date: '', items: d.android.notes }, ...s.android.notes.filter((n: { version: string }) => n.version !== d.android!.version)]
   }
   return s as typeof base
