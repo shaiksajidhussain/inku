@@ -12,23 +12,24 @@ export const site = {
 
   links: {
     testflight: '',            // e.g. 'https://testflight.apple.com/join/XXXXXXX'
-    ipa: 'https://drive.google.com/uc?export=download&id=1Gbk5P04moInPPvBh0JQt4OQFOB-nP3iv', // direct-download form of the Google Drive share link. Set '' to show "Coming soon".
+    ipa: 'https://drive.google.com/uc?export=download&id=1UjglS1OAiX_MJe0koGuzWdkqDtxS4Igm', // direct-download form of the Google Drive share link. Set '' to show "Coming soon".
     apk: 'https://drive.usercontent.google.com/download?id=18DRuawFIzleSFmjqvV0XzCxP-387vpL0&export=download&confirm=t', // Android APK on Google Drive (direct download, skips the virus-scan page). Share page: https://drive.google.com/file/d/18DRuawFIzleSFmjqvV0XzCxP-387vpL0/view  Set '' to show "Coming soon".
     github: '',                // shown in the footer only when set
     social: { x: '', instagram: '', discord: '' } as Record<string, string>,
   },
 
   release: {
-    version: '1.0.0 (build 11)',
+    version: '1.0.0 (build 12)',
     build: '9',
     bundleId: 'com.inku.reader',
     status: 'Release candidate (test build)',   // shown on the downloads card
     date: '2026-11-29',
-    // Verified against dist/INKU-1.0.0-build11-unsigned.ipa on 2026-11-30. Shown on the site only once links.ipa is set.
-    ipaSize: '4.4 MB',         // 4,644,001 bytes
-    sha256: '5de99fa3944e43ffd5ee89447c2dcb7c11d37f0ad7fa8142e4cf2f46c3762e51',
+    // Verified against dist/INKU-1.0.0-build12-unsigned.ipa on 2026-11-30. Shown on the site only once links.ipa is set.
+    ipaSize: '4.4 MB',         // 4,654,412 bytes
+    sha256: 'e98a94d91487779ca4e7c63050cde84e498a49a24b2a0fcd4ca8fc0965e71e55',
     minIOS: '26.0',
     notes: [
+      { version: '1.0.0 (build 12)', date: '', items: ['Reader lock: tap the lock to hide every menu, touch and hold to unlock.', 'Smoother scrolling in the vertical reader.'] },
       { version: '1.0.0 (build 11)', date: '', items: ['Opens full-screen on iPad (the iPad layout is the iPhone layout for now).'] },
       { version: '1.0.0 (build 10)', date: '', items: ['New launch animation with the INKU name, sparkles and tagline.', 'See-all arrow on every Home shelf.', 'Remove buttons for installed extensions and repositories.'] },
       { version: '1.0.0 RC.6.2', date: '', items: ['Smart Discovery results open a preview with the real chapter list before installing anything.', 'Compare compatible sources, including ones you have not installed yet.', 'Recommendations rank sources by chapter coverage first.'] },
