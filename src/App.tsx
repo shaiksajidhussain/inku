@@ -7,6 +7,7 @@ import Home from './pages/Home'
 const Privacy = lazy(() => import('./pages/Privacy'))
 const Support = lazy(() => import('./pages/Support'))
 const Install = lazy(() => import('./pages/Install'))
+const Admin = lazy(() => import('./pages/Admin'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
 /** Scrolls to #hash targets (e.g. /#features) and to the top on page changes. */
@@ -35,6 +36,7 @@ export default function App() {
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/support" element={<Support />} />
             <Route path="/install" element={<Install />} />
+            <Route path="/admin" element={<Admin />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>

@@ -3,9 +3,10 @@ import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { Download, Plane, Smartphone } from 'lucide-react'
 import PhoneMockup from '../components/PhoneMockup'
-import { site } from '../config/site'
+import { useSite } from '../config/dynamic'
 
 export default function Hero() {
+  const site = useSite()
   const ref = useRef<HTMLElement>(null)
   const reduce = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })

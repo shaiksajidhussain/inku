@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { AlertTriangle, ExternalLink } from 'lucide-react'
 import { useMeta } from '../hooks/useMeta'
 import FAQ from '../components/FAQ'
-import { site } from '../config/site'
+import { useSite } from '../config/dynamic'
 
 /**
  * Installation guides. Facts below come from the official SideStore (docs.sidestore.io) and AltStore (faq.altstore.io)
@@ -42,6 +42,7 @@ const androidTrouble = [
 ]
 
 export default function Install() {
+  const site = useSite()
   useMeta('Install INKU on iPhone or Android — INKU', 'Step-by-step guides for installing INKU on Android (APK) and on iPhone with SideStore or AltStore Classic, based on the official documentation.')
   const [tab, setTab] = useState<'android' | 'sidestore' | 'altstore'>('android')
   return (

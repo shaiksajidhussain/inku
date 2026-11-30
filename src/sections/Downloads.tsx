@@ -5,18 +5,20 @@ import FAQ from '../components/FAQ'
 import SectionHeading from '../components/SectionHeading'
 import Reveal from '../components/Reveal'
 import { Link } from 'react-router-dom'
-import { site } from '../config/site'
+import { site as staticSite } from '../config/site'
+import { useSite } from '../config/dynamic'
 
 const guide = [
   { q: 'Installing the Android APK', a: 'Download the APK on your Android phone, allow your browser or Files app to install unknown apps when Android asks, then open the file and tap Install. Play Protect may show a warning because the beta is not distributed through Google Play. The Install guide has every step, how to verify the checksum, and how to update without losing data.' },
   { q: 'Installing with TestFlight (recommended)', a: 'When the TestFlight link is available, open it on your iPhone, install Apple’s TestFlight app if prompted, then tap Install. TestFlight handles signing and updates for you.' },
   { q: 'Installing the IPA with a sideloading tool', a: 'The IPA is unsigned. Install it with a compatible sideloading tool such as SideStore or AltStore Classic using your own Apple ID. Apps signed with a free Apple ID expire after 7 days and must be refreshed. See the full install guide for details and limits.' },
   { q: 'Can I install the IPA straight from Safari?', a: 'No. iOS will not install an unsigned IPA from a web page. It must be signed first, either by a sideloading tool or with a developer certificate.' },
-  { q: 'System requirements', a: `iPhone: iOS ${site.release.minIOS} or later. Android (beta): Android ${site.android.minAndroid} or later on a 64-bit ARM device.` },
+  { q: 'System requirements', a: `iPhone: iOS ${staticSite.release.minIOS} or later. Android (beta): Android ${staticSite.android.minAndroid} or later on a 64-bit ARM device.` },
   { q: 'Verifying the download', a: 'When a SHA-256 checksum is published, compare it with the file you downloaded (shasum -a 256 INKU.ipa on macOS or Linux, Get-FileHash on Windows) before installing. The Android APK checksum is shown on its card.' },
 ]
 
 export default function Downloads() {
+  const site = useSite()
   const r = site.release
   const [notes, setNotes] = useState(false)
   return (
