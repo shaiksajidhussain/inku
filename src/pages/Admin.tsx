@@ -17,6 +17,9 @@ function normalise(u: string): string {
   return m ? `https://drive.usercontent.google.com/download?id=${m[1]}&export=download&confirm=t` : u.trim()
 }
 
+type App = 'inku' | 'velora'
+const APP_NAMES: Record<App, string> = { inku: 'INKU', velora: 'VELORA' }
+
 type Form = { url: string; version: string; size: string; sha256: string; notes: string }
 const blank: Form = { url: '', version: '', size: '', sha256: '', notes: '' }
 const toForm = (e?: DlEntry): Form => e ? { url: e.url, version: e.version, size: e.size ?? '', sha256: e.sha256 ?? '', notes: (e.notes ?? []).join('\n') } : blank
@@ -32,6 +35,15 @@ export default function Admin() {
   const [me, setMe] = useState<{ id: string; admin: boolean } | null>(null)
   const [ios, setIos] = useState<Form>(blank); const [android, setAndroid] = useState<Form>(blank)
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null); const [busy, setBusy] = useState(false)
+  /** Which app's links are being edited: INKU's own, or VELORA's (served at /v1/public/downloads?app=velora). */
+  const [app, setApp] = useState<App>('inku')
+
+  async function loadFor(a: App) {
+    const d: Downloads = a === 'inku' ? await loadDownloads(true)
+      : await fetch(`${API_URL}/v1/public/downloads?app=${a}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : {})).then((j: { app?: string }) => (j?.app === a ? j : {})).catch(() => ({}))
+    setIos(toForm(d.ios)); setAndroid(toForm(d.android))
+  }
+  async function switchApp(a: App) { if (a === app) return; setApp(a); setMsg(null); setBusy(true); try { await loadFor(a) } finally { setBusy(false) } }
 
   useEffect(() => { document.title = 'Admin · INKU'; const m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex'; document.head.appendChild(m); return () => { m.remove() } }, [])
 
@@ -44,7 +56,7 @@ export default function Admin() {
       setToken(j.access_token); setPassword('')
       const who = await (await fetch(`${API_URL}/v1/admin/me`, { headers: { authorization: `Bearer ${j.access_token}` } })).json()
       setMe(who)
-      const d = await loadDownloads(true); setIos(toForm(d.ios)); setAndroid(toForm(d.android))
+      await loadFor(app)
     } catch (err) { setMsg({ ok: false, text: (err as Error).message }) } finally { setBusy(false) }
   }
 
@@ -57,10 +69,11 @@ export default function Admin() {
         if (f.sha256.trim() && !/^[0-9a-fA-F]{64}$/.test(f.sha256.trim())) throw new Error(`${n}: SHA-256 must be 64 hex characters.`)
       }
       const body: Downloads = { ...(toEntry(ios) ? { ios: toEntry(ios) } : {}), ...(toEntry(android) ? { android: toEntry(android) } : {}) }
-      const r = await fetch(`${API_URL}/v1/admin/downloads`, { method: 'PUT', headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' }, body: JSON.stringify(body) })
+      const r = await fetch(`${API_URL}/v1/admin/downloads${app === 'inku' ? '' : `?app=${app}`}`, { method: 'PUT', headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' }, body: JSON.stringify(body) })
       if (r.status === 403) throw new Error('This account is not an admin.')
       if (!r.ok) throw new Error('Could not save. Check the fields and try again.')
-      await loadDownloads(true); setMsg({ ok: true, text: 'Saved. The website now serves these links (may take up to a minute to refresh for visitors).' })
+      if (app === 'inku') await loadDownloads(true)
+      setMsg({ ok: true, text: `Saved. The ${APP_NAMES[app]} website now serves these links (may take up to a minute to refresh for visitors).` })
     } catch (err) { setMsg({ ok: false, text: (err as Error).message }) } finally { setBusy(false) }
   }
 
@@ -99,9 +112,16 @@ export default function Admin() {
           </div>
         ) : (
           <>
+            <div className="glass flex items-center gap-2 p-2" role="group" aria-label="App">
+              {(['inku', 'velora'] as const).map(a => (
+                <button key={a} type="button" onClick={() => void switchApp(a)} disabled={busy} aria-pressed={app === a}
+                  className={`flex-1 rounded-xl px-4 py-2 text-sm font-semibold ${app === a ? 'bg-white text-black' : 'text-fg-dim hover:bg-white/5'}`}>{APP_NAMES[a]}</button>
+              ))}
+            </div>
+            <p className="text-sm text-fg-dim">Editing the download links for <strong>{APP_NAMES[app]}</strong>.</p>
             {section('iPhone (IPA)', ios, setIos)}
             {section('Android (APK)', android, setAndroid)}
-            <button className="btn-primary" onClick={save} disabled={busy}>{busy ? 'Saving…' : 'Save download links'}</button>
+            <button className="btn-primary" onClick={save} disabled={busy}>{busy ? 'Saving…' : `Save ${APP_NAMES[app]} download links`}</button>
           </>
         )}
         {msg && <p role="status" className={`text-sm ${msg.ok ? 'text-green-400' : 'text-red-400'}`}>{msg.text}</p>}
